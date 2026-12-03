@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Развлекательный Предновогодний Микро Мини Календарыч</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+  <!-- ===== Фон: зацикленное видео (5 сек) ===== -->
+  <video class="bg-video" src="video/fireplace.mp4" poster="video/poster.jpg"
+         autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="bg-shade" aria-hidden="true"></div>
+  <audio id="fire-sound" src="audio/fireplace.mp3" loop preload="auto"></audio>
+
+  <!-- Вход по паролю: оформлен как дверца адвент-окошка -->
+  <div id="lock" class="splash lock" hidden>
+    <form id="lock-form" class="lock-card" autocomplete="off">
+      <div class="lock-door c-red p-stars">
+        <span class="lock-decor">🎁</span>
+        <p class="lock-text">Тук-тук! Введи пароль,<br>чтобы открыть календарь</p>
+        <div class="lock-field">
+          <!-- type="text" + маскировка через CSS: в type="password" macOS не даёт печатать кириллицей -->
+          <input id="lock-input" class="lock-input masked" type="text" placeholder="Пароль"
+                 autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+          <button type="button" class="lock-eye" id="lock-eye" aria-label="Показать пароль">👁</button>
+        </div>
+        <button class="lock-btn" type="submit">Войти</button>
+      </div>
+    </form>
+  </div>
+
+  <header>
+    <h1>Развлекательный Предновогодний<br>Микро&nbsp;Мини&nbsp;Календарыч</h1>
+    <p class="subtitle" id="status">Открывай только доступные окошки и все будет окич попич 😉</p>
+  </header>
+
+  <div class="layout">
+    <main id="calendar" class="calendar"></main>
+    <aside class="bonus-panel" id="bonus-panel"></aside>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-emoji" id="modal-emoji"></div>
+      <img class="modal-image" id="modal-image" alt="" hidden>
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <a class="modal-link" id="modal-link" target="_blank" rel="noopener" hidden></a>
+    </div>
+  </div>
+
+  <footer>
+    <button id="reset" class="link-btn">Закрыть все окошки</button>
+  </footer>
+
+  <script src="secret.js"></script>
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
