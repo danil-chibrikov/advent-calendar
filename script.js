@@ -147,7 +147,7 @@
 
     // Два режима:
     //   превью   (?preview=true): все окошки открываются сразу, для проверки
-    //   основной (без параметров):  открываются только прошедшие дни и сегодняшний
+    //   основной (без параметров): окошки доступны с даты открытия
     // Превью можно выключить при сборке: node tools/encrypt.mjs --no-preview
     const PREVIEW = advent.preview !== false && params.get("preview") === "true";
 
@@ -162,7 +162,8 @@
     const STORAGE_KEY = PREVIEW ? "advent-opened-preview" : "advent-opened";
     const opened = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
     const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened]));
-    const isAvailable = (day) => PREVIEW || day <= today;
+    // Окошко 23 доступно с 22 декабря включительно.
+    const isAvailable = (day) => PREVIEW || today >= (day === 23 ? 22 : day);
 
     // Перемешиваем окошки детерминированно, чтобы порядок не менялся между заходами
     function shuffled(arr, seed = 2026) {
